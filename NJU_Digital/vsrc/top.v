@@ -2,7 +2,7 @@ module top(
     input clk,
     input rst,
     input [4:0] btn,
-    input [9:0] sw,
+    input [10:0] sw,
     input ps2_clk,
     input ps2_data,
     input uart_rx,
@@ -25,14 +25,12 @@ module top(
     output [7:0] seg7
 );
 
-wire [2:0] y;
 led my_led(
     .clk(clk),
     .rst(rst),
     .btn(btn),
     .sw(sw),
-    .ledr(ledr),
-    .y(y)
+    .ledr(ledr)
 );
 
 assign VGA_CLK = clk;
@@ -65,7 +63,6 @@ ps2_keyboard my_keyboard(
 seg my_seg(
     .clk(clk),
     .rst(rst),
-    .encodein(y),
     .o_seg0(seg0),
     .o_seg1(seg1),
     .o_seg2(seg2),
